@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BioChain — Multimodal Biometric System</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- Animated background orbs -->
+<div class="bg-orb orb1"></div>
+<div class="bg-orb orb2"></div>
+<div class="bg-orb orb3"></div>
+
+<div class="container">
+
+    <!-- ── Header ── -->
+    <header class="header">
+        <div class="logo">
+            <div class="logo-icon">
+                <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="20" cy="20" r="18" stroke="url(#lg)" stroke-width="2"/>
+                    <path d="M13 20c0-3.866 3.134-7 7-7s7 3.134 7 7-3.134 7-7 7" stroke="url(#lg)" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="20" cy="20" r="3" fill="url(#lg)"/>
+                    <defs><linearGradient id="lg" x1="2" y1="2" x2="38" y2="38" gradientUnits="userSpaceOnUse"><stop stop-color="#6c63ff"/><stop offset="1" stop-color="#00d4ff"/></linearGradient></defs>
+                </svg>
+            </div>
+            <div>
+                <span class="logo-title">BioChain</span>
+                <span class="logo-sub">Hyperledger Fabric · Biometric Auth</span>
+            </div>
+        </div>
+        <div class="chain-badge">● Live on Fabric</div>
+    </header>
+
+    <!-- ── Tab switcher ── -->
+    <div class="tab-bar">
+        <button class="tab active" id="tab-reg" onclick="switchTab('reg')">🔐 Register</button>
+        <button class="tab" id="tab-auth" onclick="switchTab('auth')">🛡️ Authenticate</button>
+    </div>
+
+    <!-- ════════════ REGISTRATION PANEL ════════════ -->
+    <section class="panel" id="panel-reg">
+        <div class="panel-header">
+            <h2>Enroll New User</h2>
+            <p class="panel-sub">Biometric template is encrypted, stored on IPFS, and anchored to the Hyperledger Fabric blockchain.</p>
+        </div>
+
+        <div class="field-group">
+            <label class="field-label">User ID</label>
+            <div class="input-wrap">
+                <span class="input-icon">👤</span>
+                <input type="text" id="regUserId" placeholder="Enter unique user identifier" />
+            </div>
+        </div>
+
+        <div class="upload-grid">
+            <div class="upload-card" onclick="document.getElementById('regFingerprint').click()">
+                <div class="upload-icon">🖐️</div>
+                <div class="upload-label">Fingerprint</div>
+                <div class="upload-hint" id="hint-regFingerprint">Click to upload</div>
+                <input type="file" id="regFingerprint" accept="image/*" onchange="setHint('regFingerprint', this)" />
+            </div>
+            <div class="upload-card" onclick="document.getElementById('regFace').click()">
+                <div class="upload-icon">😶</div>
+                <div class="upload-label">Face</div>
+                <div class="upload-hint" id="hint-regFace">Click to upload</div>
+                <input type="file" id="regFace" accept="image/*" onchange="setHint('regFace', this)" />
+            </div>
+            <div class="upload-card" onclick="document.getElementById('regIris').click()">
+                <div class="upload-icon">👁️</div>
+                <div class="upload-label">Iris</div>
+                <div class="upload-hint" id="hint-regIris">Click to upload</div>
+                <input type="file" id="regIris" accept="image/*" onchange="setHint('regIris', this)" />
+            </div>
+            <div class="upload-card" onclick="document.getElementById('regVoice').click()">
+                <div class="upload-icon">🎙️</div>
+                <div class="upload-label">Voice</div>
+                <div class="upload-hint" id="hint-regVoice">Click to upload</div>
+                <input type="file" id="regVoice" accept="audio/*" onchange="setHint('regVoice', this)" />
+            </div>
+        </div>
+
+        <button class="btn-primary" id="regBtn" onclick="registerUser()">
+            <span class="btn-text">Enroll on Blockchain</span>
+            <span class="btn-spinner" hidden>⏳</span>
+        </button>
+
+        <div class="result-box" id="regResult" hidden>
+            <div class="result-header" id="regResultHeader"></div>
+            <div class="result-rows" id="regResultRows"></div>
+        </div>
+    </section>
+
+    <!-- ════════════ AUTHENTICATION PANEL ════════════ -->
+    <section class="panel" id="panel-auth" hidden>
+        <div class="panel-header">
+            <h2>Verify Identity</h2>
+            <p class="panel-sub">CID is fetched from the blockchain, template retrieved from IPFS, decrypted, and matched against your biometrics.</p>
+        </div>
+
+        <div class="field-group">
+            <label class="field-label">User ID</label>
+            <div class="input-wrap">
+                <span class="input-icon">👤</span>
+                <input type="text" id="authUserId" placeholder="Enter user ID to verify" />
+            </div>
+        </div>
+
+        <div class="upload-grid">
+            <div class="upload-card" onclick="document.getElementById('authFingerprint').click()">
+                <div class="upload-icon">🖐️</div>
+                <div class="upload-label">Fingerprint</div>
+                <div class="upload-hint" id="hint-authFingerprint">Click to upload</div>
+                <input type="file" id="authFingerprint" accept="image/*" onchange="setHint('authFingerprint', this)" />
+            </div>
+            <div class="upload-card" onclick="document.getElementById('authFace').click()">
+                <div class="upload-icon">😶</div>
+                <div class="upload-label">Face</div>
+                <div class="upload-hint" id="hint-authFace">Click to upload</div>
+                <input type="file" id="authFace" accept="image/*" onchange="setHint('authFace', this)" />
+            </div>
+            <div class="upload-card" onclick="document.getElementById('authIris').click()">
+                <div class="upload-icon">👁️</div>
+                <div class="upload-label">Iris</div>
+                <div class="upload-hint" id="hint-authIris">Click to upload</div>
+                <input type="file" id="authIris" accept="image/*" onchange="setHint('authIris', this)" />
+            </div>
+            <div class="upload-card" onclick="document.getElementById('authVoice').click()">
+                <div class="upload-icon">🎙️</div>
+                <div class="upload-label">Voice</div>
+                <div class="upload-hint" id="hint-authVoice">Click to upload</div>
+                <input type="file" id="authVoice" accept="audio/*" onchange="setHint('authVoice', this)" />
+            </div>
+        </div>
+
+        <button class="btn-primary" id="authBtn" onclick="authenticateUser()">
+            <span class="btn-text">Verify on Blockchain</span>
+            <span class="btn-spinner" hidden>⏳</span>
+        </button>
+
+        <div class="result-box" id="authResult" hidden>
+            <div class="result-header" id="authResultHeader"></div>
+            <div class="result-rows" id="authResultRows"></div>
+        </div>
+    </section>
+
+    <footer class="footer">Secured by Hyperledger Fabric · AES-256-GCM · IPFS</footer>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

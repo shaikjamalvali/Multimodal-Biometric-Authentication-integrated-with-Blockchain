@@ -1,0 +1,14 @@
+{
+  "channel": "mychannel",
+  "chaincode": "biometric",
+  "version": "2.0",
+  "msp_id": "Org1MSP",
+  "peer_endpoint": "localhost:7051",
+  "orderer_endpoint": "localhost:7050",
+  "orderer_hostname": "orderer.example.com",
+  "peer_tls_cert":   "/home/jamal/fabric/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/peers/peer0.org1.example.com/tls/ca.crt",
+  "orderer_tls_cert": "/home/jamal/fabric/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer.example.com/msp/tlscacerts/tlsca.example.com-cert.pem",
+  "admin_msp_path":  "/home/jamal/fabric/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/users/Admin@org1.example.com/msp",
+  "user_key_path":   "/home/jamal/fabric/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/users/User1@org1.example.com/msp/keystore",
+  "user_cert_path":  "/home/jamal/fabric/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/users/User1@org1.example.com/msp/signcerts"
+}
